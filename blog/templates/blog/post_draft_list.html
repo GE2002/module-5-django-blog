@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+
+{% block content %}
+    <h2>Drafts</h2>
+    <ul>
+        {% for post in drafts %}
+            <li><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></li>
+        {% empty %}
+            <li>No drafts yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
